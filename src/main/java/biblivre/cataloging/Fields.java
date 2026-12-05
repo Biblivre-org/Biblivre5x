@@ -23,6 +23,7 @@ import java.io.File;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
@@ -357,6 +358,9 @@ public class Fields extends StaticBO {
 		return list;
 	}
 
+	private static final List<String> AUTHORITY_HEADINGS = Arrays.asList("100", "110", "111", "400", "410", "411");
+	private static final List<String> VOCABULARY_HEADINGS = Arrays.asList("150", "450");
+
 	private static synchronized List<FormTabSubfieldDTO> loadAutocompleteSubFields(
 			String schema, RecordType recordType) {
 		Pair<String, RecordType> pair = new Pair<String, RecordType>(schema, recordType);
@@ -389,13 +393,14 @@ public class Fields extends StaticBO {
 						(type == AutocompleteType.FIXED_TABLE_WITH_PREVIOUS_VALUES)) {
 					list.add(subfield);
 				} else if (recordType == RecordType.AUTHORITIES) {
-					if ("100,110,111".contains(datafield.getDatafield())) {
+					// 4XX: forma não autorizada (remissiva "veja"); a sugestão leva à forma autorizada do 1XX.
+					if (AUTHORITY_HEADINGS.contains(datafield.getDatafield())) {
 						if (subfield.getSubfield().equals("a")) {
 							list.add(subfield);
 						}
 					}
 				} else if (recordType == RecordType.VOCABULARY) {
-					if ("150".contains(datafield.getDatafield())) {
+					if (VOCABULARY_HEADINGS.contains(datafield.getDatafield())) {
 						if (subfield.getSubfield().equals("a")) {
 							list.add(subfield);
 						}
