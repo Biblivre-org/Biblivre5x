@@ -19,7 +19,9 @@
  ******************************************************************************/
 package biblivre.cataloging.enums;
 
+import java.util.Arrays;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 import org.apache.commons.lang3.StringUtils;
@@ -64,7 +66,34 @@ public enum AutocompleteType {
 		return this.toString();
 	}
 
-	public DTOCollection<AutocompleteDTO> getAutocompletion(String schema, String query) {
+	private static final List<String> SUBDIVISION_DATAFIELDS = Arrays.asList("180", "181", "182", "185");
+	private static final List<String> SUBDIVISION_SUBFIELDS = Arrays.asList("x", "y", "z", "v");
+	private static final List<String> UNIFORM_TITLE_HEADINGS = Arrays.asList("130", "430");
+
+	/**
+	 * No vocabulário, a sugestão para $a (termo) não mistura subdivisões (180, 181, 182, 185), e a sugestão para
+	 * $x, $y, $z e $v só traz a subdivisão correspondente.
+	 */
+	private boolean servesSubfield(String datafield, String subfield, String targetDatafield, String targetSubfield) {
+		if (this != VOCABULARY) {
+			return true;
+		}
+
+		boolean isSubdivision = SUBDIVISION_DATAFIELDS.contains(datafield);
+
+		if (!SUBDIVISION_SUBFIELDS.contains(targetSubfield)) {
+			// 630 busca só títulos uniformes (130, 430); os demais campos, tudo menos subdivisões e títulos uniformes
+			if (targetDatafield.equals("630")) {
+				return UNIFORM_TITLE_HEADINGS.contains(datafield);
+			}
+
+			return !isSubdivision && !UNIFORM_TITLE_HEADINGS.contains(datafield);
+		}
+
+		return isSubdivision && subfield.equals(targetSubfield);
+	}
+
+	public DTOCollection<AutocompleteDTO> getAutocompletion(String schema, String query, String targetDatafield, String targetSubfield) {
 		RecordType recordType = RecordType.fromString(this.toString());
 
 		RecordBO bo = RecordBO.getInstance(schema, recordType);
@@ -77,6 +106,10 @@ public enum AutocompleteType {
 			String datafield = formTabSubfield.getDatafield();
 
 			String subfield = formTabSubfield.getSubfield();
+
+			if (!servesSubfield(datafield, subfield, targetDatafield, targetSubfield)) {
+				continue;
+			}
 
 			DTOCollection<AutocompleteDTO> additionalAutocompletions =
 					bo.recordAutocomplete(datafield, subfield, query);

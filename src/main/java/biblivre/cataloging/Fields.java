@@ -27,6 +27,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 
 import org.apache.log4j.Logger;
 
@@ -359,7 +360,18 @@ public class Fields extends StaticBO {
 	}
 
 	private static final List<String> AUTHORITY_HEADINGS = Arrays.asList("100", "110", "111", "400", "410", "411");
-	private static final List<String> VOCABULARY_HEADINGS = Arrays.asList("150", "450");
+	// campo do vocabulário -> subcampo sugerido; 180/181/182/185 são as subdivisões (geral, geográfica, cronológica, de forma)
+	private static final Map<String, String> VOCABULARY_HEADINGS = new HashMap<String, String>();
+	static {
+		VOCABULARY_HEADINGS.put("150", "a");
+		VOCABULARY_HEADINGS.put("450", "a");
+		VOCABULARY_HEADINGS.put("130", "a");
+		VOCABULARY_HEADINGS.put("430", "a");
+		VOCABULARY_HEADINGS.put("180", "x");
+		VOCABULARY_HEADINGS.put("181", "z");
+		VOCABULARY_HEADINGS.put("182", "y");
+		VOCABULARY_HEADINGS.put("185", "v");
+	}
 
 	private static synchronized List<FormTabSubfieldDTO> loadAutocompleteSubFields(
 			String schema, RecordType recordType) {
@@ -400,8 +412,8 @@ public class Fields extends StaticBO {
 						}
 					}
 				} else if (recordType == RecordType.VOCABULARY) {
-					if (VOCABULARY_HEADINGS.contains(datafield.getDatafield())) {
-						if (subfield.getSubfield().equals("a")) {
+					if (VOCABULARY_HEADINGS.containsKey(datafield.getDatafield())) {
+						if (subfield.getSubfield().equals(VOCABULARY_HEADINGS.get(datafield.getDatafield()))) {
 							list.add(subfield);
 						}
 					}

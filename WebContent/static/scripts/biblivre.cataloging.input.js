@@ -588,13 +588,20 @@ var CatalogingFormClass = {
 				if (type == 'authorities' || type == 'vocabulary') {
 					// Correção 2026-11-28: termo escolhido no $x, $y, $z ou $v fica só nesse subcampo (antes apagava o $a).
 					if (type == 'vocabulary' && field.attr('name') != 'a') {
+						var sub = field.attr('name');
+						var rec = ((item.record || {}).json || {})[{x: '180', z: '181', y: '182', v: '185'}[sub]];
+
+						if (rec && rec[0] && rec[0][sub]) {
+							field.val($.isArray(rec[0][sub]) ? rec[0][sub][0] : rec[0][sub]);
+						}
+
 						return;
 					}
 					var datafield = field.closest('.subfield').attr('data');
 					if (type == 'authorities' && /^[1678](00|10|11)$/.test(datafield)) {
 						datafield = '1' + datafield.substring(1);
 					}
-					var marc = ((item.record || {}).json || {})[type == 'vocabulary' ? '150' : datafield];
+					var marc = ((item.record || {}).json || {})[type == 'vocabulary' ? (datafield == '630' ? '130' : '150') : datafield];
 
 					if (!marc || !marc[0]) {
 						return;
