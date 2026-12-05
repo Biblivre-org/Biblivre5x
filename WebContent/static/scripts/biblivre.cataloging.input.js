@@ -520,6 +520,11 @@ var CatalogingFormClass = {
 		var module = this.type;
 		root.each(function() {
 			var type = $(this).data('ac');
+			// Correção 2026-11-28: a autoridade só tem 100/110/111; 600/700/800 buscam no 100, 610/710/810 no 110, 611/711/811 no 111.
+			var acDatafield = $(this).closest('.subfield').attr('data');
+			if (type == 'authorities' && /^[1678](00|10|11)$/.test(acDatafield)) {
+				acDatafield = '1' + acDatafield.substring(1);
+			}
 			$(this).autocomplete(window.location.pathname, {
 				cacheLength: 1,
 				matchContains: true,
@@ -532,7 +537,7 @@ var CatalogingFormClass = {
 					module: module,
 					action: 'autocomplete',
 					type: type,
-					datafield: $(this).closest('.subfield').attr('data'),
+					datafield: acDatafield,
 					subfield: $(this).attr('name')
 				},
 				scroll: true,
@@ -572,7 +577,14 @@ var CatalogingFormClass = {
 				var type = field.data('ac');
 				
 				if (type == 'authorities' || type == 'vocabulary') {
+					// Correção 2026-11-28: termo escolhido no $x, $y, $z ou $v fica só nesse subcampo (antes apagava o $a).
+					if (type == 'vocabulary' && field.attr('name') != 'a') {
+						return;
+					}
 					var datafield = field.closest('.subfield').attr('data');
+					if (type == 'authorities' && /^[1678](00|10|11)$/.test(datafield)) {
+						datafield = '1' + datafield.substring(1);
+					}
 					var marc = ((item.record || {}).json || {})[type == 'vocabulary' ? '150' : datafield];
 
 					if (!marc || !marc[0]) {
