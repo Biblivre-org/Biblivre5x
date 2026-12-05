@@ -558,9 +558,18 @@ var CatalogingFormClass = {
 								}
 							}
 						} else {
+							// Correção 2026-11-30: "Brasil" e "Brasil." (ponto final do campo) aparecem uma vez só, sem o ponto.
+							var vistos = {};
 							for (var i=0; i < json.data.length; i++) {
-								var row = json.data[i];
-								
+								var row = $.trim(json.data[i]);
+								if (!/((^|[\s.])[A-ZÀ-Ý]|etc|\.)\.$/.test(row)) {
+									row = row.replace(/\.$/, '');
+								}
+								if (!row || vistos[row.toLowerCase()]) {
+									continue;
+								}
+								vistos[row.toLowerCase()] = true;
+
 								parsed.push({
 									data: row,
 									value: row,
