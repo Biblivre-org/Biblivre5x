@@ -542,7 +542,7 @@ public abstract class CatalogingHandler extends AbstractHandler {
 			case AUTHORITIES:
 			case VOCABULARY:
 				DTOCollection<AutocompleteDTO> autocompletion =
-                        type.getAutocompletion(schema, query);
+                        type.getAutocompletion(schema, query, datafield, subfield);
 			
 				this.json.putOpt("data", autocompletion.toJSONObject());
 

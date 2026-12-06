@@ -2518,3 +2518,27 @@
 
 *cataloging.bibliographic.search.holding_accession_number = Tombo patrimonial 
 *cataloging.bibliographic.search.holding_id = Código de barras da etiqueta
+*marc.vocabulary.datafield.180 = Subdivisão geral
+*marc.vocabulary.datafield.180.subfield.x = Subdivisão geral
+*marc.vocabulary.datafield.181 = Subdivisão geográfica
+*marc.vocabulary.datafield.181.subfield.z = Subdivisão geográfica
+*marc.vocabulary.datafield.182 = Subdivisão cronológica
+*marc.vocabulary.datafield.182.subfield.y = Subdivisão cronológica
+*marc.vocabulary.datafield.185 = Subdivisão de forma
+*marc.vocabulary.datafield.185.subfield.v = Subdivisão de forma
+*marc.vocabulary.datafield.130 = Título uniforme
+*marc.vocabulary.datafield.130.subfield.a = Título uniforme
+*marc.vocabulary.datafield.130.subfield.d = Data da assinatura do tratado
+*marc.vocabulary.datafield.130.subfield.f = Data da publicação do trabalho
+*marc.vocabulary.datafield.130.subfield.g = Informações adicionais
+*marc.vocabulary.datafield.130.subfield.k = Subcabeçalho
+*marc.vocabulary.datafield.130.subfield.l = Idioma da publicação
+*marc.vocabulary.datafield.130.subfield.p = Nome da parte/seção da publicação
+*marc.vocabulary.datafield.430 = Título uniforme não usado (remissiva)
+*marc.vocabulary.datafield.430.subfield.a = Título uniforme
+*marc.vocabulary.datafield.430.subfield.d = Data da assinatura do tratado
+*marc.vocabulary.datafield.430.subfield.f = Data da publicação do trabalho
+*marc.vocabulary.datafield.430.subfield.g = Informações adicionais
+*marc.vocabulary.datafield.430.subfield.k = Subcabeçalho
+*marc.vocabulary.datafield.430.subfield.l = Idioma da publicação
+*marc.vocabulary.datafield.430.subfield.p = Nome da parte/seção da publicação

@@ -23,9 +23,11 @@ import java.io.File;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 
 import org.apache.log4j.Logger;
 
@@ -357,6 +359,20 @@ public class Fields extends StaticBO {
 		return list;
 	}
 
+	private static final List<String> AUTHORITY_HEADINGS = Arrays.asList("100", "110", "111", "400", "410", "411");
+	// campo do vocabulário -> subcampo sugerido; 180/181/182/185 são as subdivisões (geral, geográfica, cronológica, de forma)
+	private static final Map<String, String> VOCABULARY_HEADINGS = new HashMap<String, String>();
+	static {
+		VOCABULARY_HEADINGS.put("150", "a");
+		VOCABULARY_HEADINGS.put("450", "a");
+		VOCABULARY_HEADINGS.put("130", "a");
+		VOCABULARY_HEADINGS.put("430", "a");
+		VOCABULARY_HEADINGS.put("180", "x");
+		VOCABULARY_HEADINGS.put("181", "z");
+		VOCABULARY_HEADINGS.put("182", "y");
+		VOCABULARY_HEADINGS.put("185", "v");
+	}
+
 	private static synchronized List<FormTabSubfieldDTO> loadAutocompleteSubFields(
 			String schema, RecordType recordType) {
 		Pair<String, RecordType> pair = new Pair<String, RecordType>(schema, recordType);
@@ -389,14 +405,15 @@ public class Fields extends StaticBO {
 						(type == AutocompleteType.FIXED_TABLE_WITH_PREVIOUS_VALUES)) {
 					list.add(subfield);
 				} else if (recordType == RecordType.AUTHORITIES) {
-					if ("100,110,111".contains(datafield.getDatafield())) {
+					// 4XX: forma não autorizada (remissiva "veja"); a sugestão leva à forma autorizada do 1XX.
+					if (AUTHORITY_HEADINGS.contains(datafield.getDatafield())) {
 						if (subfield.getSubfield().equals("a")) {
 							list.add(subfield);
 						}
 					}
 				} else if (recordType == RecordType.VOCABULARY) {
-					if ("150".contains(datafield.getDatafield())) {
-						if (subfield.getSubfield().equals("a")) {
+					if (VOCABULARY_HEADINGS.containsKey(datafield.getDatafield())) {
+						if (subfield.getSubfield().equals(VOCABULARY_HEADINGS.get(datafield.getDatafield()))) {
 							list.add(subfield);
 						}
 					}

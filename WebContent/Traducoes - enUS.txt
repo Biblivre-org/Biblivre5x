@@ -2588,3 +2588,27 @@
 
 *cataloging.bibliographic.search.holding_accession_number = Asset number 
 *cataloging.bibliographic.search.holding_id = Label barcode number
+*marc.vocabulary.datafield.180 = General subdivision
+*marc.vocabulary.datafield.180.subfield.x = General subdivision
+*marc.vocabulary.datafield.181 = Geographic subdivision
+*marc.vocabulary.datafield.181.subfield.z = Geographic subdivision
+*marc.vocabulary.datafield.182 = Chronological subdivision
+*marc.vocabulary.datafield.182.subfield.y = Chronological subdivision
+*marc.vocabulary.datafield.185 = Form subdivision
+*marc.vocabulary.datafield.185.subfield.v = Form subdivision
+*marc.vocabulary.datafield.130 = Uniform title
+*marc.vocabulary.datafield.130.subfield.a = Uniform title
+*marc.vocabulary.datafield.130.subfield.d = Date of treaty signing
+*marc.vocabulary.datafield.130.subfield.f = Date of a work
+*marc.vocabulary.datafield.130.subfield.g = Miscellaneous information
+*marc.vocabulary.datafield.130.subfield.k = Form subheading
+*marc.vocabulary.datafield.130.subfield.l = Language of a work
+*marc.vocabulary.datafield.130.subfield.p = Name of part/section of a work
+*marc.vocabulary.datafield.430 = Uniform title not used (see from)
+*marc.vocabulary.datafield.430.subfield.a = Uniform title
+*marc.vocabulary.datafield.430.subfield.d = Date of treaty signing
+*marc.vocabulary.datafield.430.subfield.f = Date of a work
+*marc.vocabulary.datafield.430.subfield.g = Miscellaneous information
+*marc.vocabulary.datafield.430.subfield.k = Form subheading
+*marc.vocabulary.datafield.430.subfield.l = Language of a work
+*marc.vocabulary.datafield.430.subfield.p = Name of part/section of a work
