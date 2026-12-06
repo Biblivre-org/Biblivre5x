@@ -2584,3 +2584,21 @@
 
 *cataloging.bibliographic.search.holding_accession_number = Sello patrimonial
 *cataloging.bibliographic.search.holding_id = Código de barras de la etiqueta
+*marc.bibliographic.datafield.541 = Nota sobre la fuente de adquisición
+*cataloging.tab.record.custom.field_label.biblio_541 = Nota sobre la fuente de adquisición
+*marc.bibliographic.datafield.541.indicator.1 = Privacidad
+*marc.bibliographic.datafield.541.indicator.1._ = ninguna información suministrada
+*marc.bibliographic.datafield.541.indicator.1.0 = confidencial
+*marc.bibliographic.datafield.541.indicator.1.1 = no confidencial
+*marc.bibliographic.datafield.541.subfield.a = Nombre de la fuente
+*marc.bibliographic.datafield.541.subfield.b = Dirección
+*marc.bibliographic.datafield.541.subfield.c = Forma de adquisición
+*marc.bibliographic.datafield.541.subfield.d = Fecha de adquisición
+*marc.bibliographic.datafield.541.subfield.e = Número atribuido a la adquisición
+*marc.bibliographic.datafield.541.subfield.f = Propietario
+*marc.bibliographic.datafield.541.subfield.h = Precio de compra
+*marc.bibliographic.datafield.541.subfield.n = Cantidad de items adquiridos
+*marc.bibliographic.datafield.541.subfield.o = Tipo de unidad
+*marc.bibliographic.datafield.541.subfield.3 = Especificaciones del material
+*marc.bibliographic.datafield.541.subfield.5 = Institution to which field applies
+*cataloging.tab.record.custom.field_label.biblio_246 = Forma Variante de Título
